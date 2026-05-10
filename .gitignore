@@ -216,3 +216,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ── Node / Electron ───────────────────────────────────────────────
+node_modules/
+electron/dist/
+electron/out/
+*.asar
+
+# ── Project-specific ──────────────────────────────────────────────
+debug_*.log
+*_index.json
+law_outline_search/electron/package-lock.json

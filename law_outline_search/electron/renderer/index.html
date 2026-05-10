@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Law Outline Search</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="header">
+  <span class="logo">⚖ Law Outline Search</span>
+  <span id="status" class="status muted">No index loaded</span>
+</div>
+
+<nav id="tabs">
+  <button class="tab active" data-tab="search">Search</button>
+  <button class="tab" data-tab="list">List</button>
+  <button class="tab" data-tab="setup">Setup</button>
+</nav>
+
+<!-- ── SEARCH TAB ──────────────────────────────────────────────── -->
+<div id="tab-search" class="tab-panel active">
+
+  <div class="search-bar">
+    <input type="text" id="search-input" placeholder="Type keywords from your exam question…" autofocus>
+  </div>
+
+  <div class="search-layout">
+    <div class="graph-pane">
+      <canvas id="search-canvas"></canvas>
+      <div class="zoom-controls">
+        <button id="search-zoom-in" title="Zoom in">+</button>
+        <button id="search-zoom-out" title="Zoom out">−</button>
+        <button id="search-zoom-reset" title="Reset zoom">↺</button>
+      </div>
+      <div id="search-placeholder" class="canvas-placeholder">Type keywords above to search</div>
+    </div>
+    <div class="resize-handle" id="search-resize"></div>
+    <div class="detail-pane" id="search-detail">
+      <div class="detail-header">Sections</div>
+      <div id="section-list"></div>
+      <hr>
+      <div id="section-content"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── LIST TAB ──────────────────────────────────────────────────── -->
+<div id="tab-list" class="tab-panel">
+
+  <div class="list-layout" id="list-layout">
+    <div class="list-bar" id="list-bar">
+      <input type="text" id="list-search" placeholder="Filter sections by keyword…">
+    </div>
+    <div class="list-results" id="list-container">
+      <div class="muted" style="padding: 40px; text-align:center;">No index loaded. Load or create an index from Setup.</div>
+    </div>
+  </div>
+
+  <div class="list-detail" id="list-detail" style="display:none;">
+    <div class="list-detail-bar">
+      <button id="list-back" class="btn-back">← Back to list</button>
+    </div>
+    <div class="list-detail-content" id="list-detail-content"></div>
+  </div>
+
+</div>
+
+<!-- ── SETUP TAB ────────────────────────────────────────────────── -->
+<div id="tab-setup" class="tab-panel">
+
+  <div class="setup-form">
+    <label>
+      Outline Directory
+      <small>Select the folder containing all your outline files</small>
+    </label>
+    <div class="input-row">
+      <input type="text" id="dir-path" placeholder="Choose a directory…">
+      <button id="btn-browse-dir" class="btn-secondary">Browse</button>
+    </div>
+
+    <label>DeepSeek API Key</label>
+    <input type="password" id="api-key" placeholder="sk-…">
+
+    <label>Index Save Path</label>
+    <div class="input-row">
+      <input type="text" id="index-path" placeholder="~/law_outline_index.json">
+      <button id="btn-browse-save" class="btn-secondary">Change</button>
+    </div>
+
+    <div class="btn-row">
+      <button id="btn-index" class="btn-primary">⚡ Index Outline</button>
+      <button id="btn-load" class="btn-secondary">📂 Load Saved Index</button>
+    </div>
+
+    <div class="progress-section">
+      <div id="progress-bar-container">
+        <div id="progress-bar"></div>
+      </div>
+      <div id="progress-msg" class="muted">Ready</div>
+    </div>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
